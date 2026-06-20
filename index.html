@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Stock Portfolio</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        
+            <h1>My Stock Portfolio</h1>
+            <div class="cards">
+                <div class="card">
+                    <div class="card-label">Total Value</div>
+                    <div class="card-value" id="card-total">--</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">Invested </div>
+                    <div class="card-value" id="card-invested">--</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">Overall P&amp;L</div>
+                    <div class="card-value" id="card-pnl">--</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">Holdings</div>
+                    <div class="card-value" id="card-count">0</div>
+                </div>
+            </div>
+            <div class="form-row">
+                  <input id="inp-symbol"   placeholder="Ticker (e.g. AAPL)" />
+                  <input id="inp-qty"      placeholder="Quantity"            type="number" min="0.01" step="0.01" />
+                  <input id="inp-avgprice" placeholder="Avg buy price ($)"  type="number" min="0"    step="0.01" />
+                  <button class="btn-add" onclick="handleAdd()">+ Add Stock</button>
+            </div>
+            
+            <button class="btn-refresh" onclick="handleRefresh()">↻ Refresh Prices</button>
+
+             <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Symbol</th>
+                            <th>Qty</th>
+                            <th>Avg price</th>
+                            <th>Live price</th>
+                            <th>Current value</th>
+                            <th>P&amp;L</th>
+                            <th></th>
+                        </tr>
+                     </thead>
+                <tbody id="table-body">
+                    <!-- Rows inserted by app.js -->
+                </tbody>
+             </table>
+        </div>
+ 
+        <div id="status">Add a stock above to get started.</div>
+
+        <script src="script.js"></script>
+</html>
